@@ -23,7 +23,7 @@ export default function ContactPage() {
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\n\n${message}`,
     )
-    window.location.href = `mailto:support@jewishfasttrack.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:team@digitallegendsagency.com?subject=${subject}&body=${body}`
     setSubmitted(true)
   }
 
@@ -58,8 +58,8 @@ export default function ContactPage() {
               <ul className="contact-details">
                 <li>
                   <span>Email</span>
-                  <a href="mailto:support@jewishfasttrack.com">
-                    support@jewishfasttrack.com
+                  <a href="mailto:team@digitallegendsagency.com">
+                    team@digitallegendsagency.com
                   </a>
                 </li>
                 <li>
