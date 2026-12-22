@@ -1,3 +1,4 @@
+import AppDataDisclosure from '../components/AppDataDisclosure'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -24,7 +25,7 @@ export default function PrivacyPolicyPage() {
         <section className="legal-hero">
           <div className="container">
             <h1>Privacy Policy</h1>
-            <p className="legal-updated">Updated: August 5, 2026</p>
+            <p className="legal-updated">Updated: December 22, 2026</p>
           </div>
         </section>
 
@@ -61,13 +62,7 @@ export default function PrivacyPolicyPage() {
               or when required by law.
             </p>
 
-            <h2>Data Retention</h2>
-            <p>
-              We retain information only as long as needed to provide the service,
-              comply with legal obligations, resolve disputes, and enforce our
-              agreements. You may request deletion of account data through the app
-              or our contact channels.
-            </p>
+            <AppDataDisclosure />
 
             <h2>Your Choices</h2>
             <p>

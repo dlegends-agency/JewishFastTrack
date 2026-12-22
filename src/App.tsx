@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import CookieBanner from './components/CookieBanner'
 import HomePage from './pages/HomePage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsConditionsPage from './pages/TermsConditionsPage'
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/report-audit" element={<ReportAuditPage />} />
         <Route path="/report-audit/" element={<ReportAuditPage />} />
       </Routes>
+      <CookieBanner />
     </BrowserRouter>
   )
 }
