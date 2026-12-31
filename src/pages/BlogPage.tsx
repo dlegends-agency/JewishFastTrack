@@ -40,7 +40,7 @@ export default function BlogPage() {
                 <div className="blog-card-image-wrap">
                   <img
                     src={post.image}
-                    alt=""
+                    alt={`${post.title} — Jewish FastTrack`}
                     className="blog-card-image"
                     loading="lazy"
                   />
@@ -58,6 +58,8 @@ export default function BlogPage() {
             ))}
           </div>
           <p className="blog-back">
+            <Link to="/autophagy-calculator">Try the Fast &amp; Autophagy Calculator</Link>
+            {' · '}
             <Link to="/">Back to home</Link>
           </p>
         </section>

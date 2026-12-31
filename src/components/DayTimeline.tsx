@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
+import { Link } from 'react-router-dom'
 import ScrollReveal, { ScrollRevealText } from './ScrollReveal'
 import './DayTimeline.css'
 
@@ -239,7 +240,10 @@ export default function DayTimeline() {
           </div>
 
           <p className="timeline-hint">
-            Auto-advances every 5 seconds · Tap a stage to jump
+            Auto-advances every 5 seconds · Tap a stage to jump ·{' '}
+            <Link to="/autophagy-calculator" style={{ textDecoration: 'underline' }}>
+              Estimate your personal fast &amp; autophagy window
+            </Link>
           </p>
         </ScrollReveal>
       </div>

@@ -7,7 +7,7 @@ type NavLink = { label: string; href: string } | { label: string; to: string }
 
 const navLinks: NavLink[] = [
   { label: 'Features', href: '/#features' },
-  { label: 'Autophagy', href: '/#day-guide' },
+  { label: 'Calculator', to: '/autophagy-calculator' },
   { label: 'Why Us', href: '/#why-us' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Blog', to: '/blog' },

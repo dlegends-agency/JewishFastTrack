@@ -9,6 +9,7 @@ const footerLinks = {
     { label: 'Download App', href: '/#download' },
   ],
   explore: [
+    { label: 'Autophagy Calculator', to: '/autophagy-calculator' },
     { label: 'Why Us', href: '/#why-us' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Testimonials', href: '/#testimonials' },

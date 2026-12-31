@@ -51,11 +51,12 @@ function softwareAppSchema(): JsonLd {
     operatingSystem: 'iOS, Android',
     url: SITE_URL,
     image: `${SITE_URL}/logo.png`,
-    description: pageMeta.home.description,
+    description: `${pageMeta.home.description} Free to download with optional in-app subscription.`,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
+      description: 'Free to download with optional in-app subscription for expanded tools.',
     },
     downloadUrl: [PLAY_STORE_URL, APP_STORE_URL],
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -210,6 +211,47 @@ export function contactSchema(): JsonLd {
     breadcrumb([
       { name: 'Home', path: '/' },
       { name: 'Contact', path: '/contact' },
+    ]),
+  )
+}
+
+export function calculatorSchema(
+  calcFaqs: { q: string; a: string }[],
+): JsonLd {
+  const url = absoluteUrl('/autophagy-calculator')
+  return wrap(
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: 'Jewish Fast & Autophagy Calculator',
+      url,
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description: pageMeta.calculator.description,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: calcFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Autophagy Calculator', path: '/autophagy-calculator' },
     ]),
   )
 }

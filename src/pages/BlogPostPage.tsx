@@ -74,7 +74,11 @@ export default function BlogPostPage() {
 
         <div className="container">
           <div className="blog-post-image-wrap">
-            <img src={post.image} alt="" className="blog-post-image" />
+            <img
+              src={post.image}
+              alt={`${post.title} — Jewish FastTrack`}
+              className="blog-post-image"
+            />
           </div>
 
           <div className="blog-post-content">
@@ -92,7 +96,7 @@ export default function BlogPostPage() {
                   to={`/blog/${item.slug}`}
                   className="blog-related-card"
                 >
-                  <img src={item.image} alt="" loading="lazy" />
+                  <img src={item.image} alt={`${item.title} — Jewish FastTrack`} loading="lazy" />
                   <strong>{item.title}</strong>
                 </Link>
               ))}

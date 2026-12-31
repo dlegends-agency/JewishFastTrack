@@ -1,14 +1,15 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from '../data/site'
 import './StoreBadges.css'
 
 const badges = [
   {
-    href: 'https://apps.apple.com/ph/app/jewish-fasting-tracker/id6757437532',
+    href: APP_STORE_URL,
     label: 'Download on the App Store',
     store: 'App Store',
     kicker: 'Download on the',
   },
   {
-    href: 'https://play.google.com/store/apps/details?id=com.digitallegends.jewishautophagy',
+    href: PLAY_STORE_URL,
     label: 'Get it on Google Play',
     store: 'Google Play',
     kicker: 'GET IT ON',

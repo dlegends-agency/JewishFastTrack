@@ -6,4 +6,4 @@ export const FACEBOOK_URL = 'https://www.facebook.com/jewishfasttrack'
 export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.digitallegends.jewishautophagy'
 export const APP_STORE_URL =
-  'https://apps.apple.com/ph/app/jewish-fasting-tracker/id6757437532'
+  'https://apps.apple.com/app/jewish-fasting-tracker/id6757437532'
