@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import CookieBanner from './components/CookieBanner'
 import HomePage from './pages/HomePage'
 import CalculatorPage from './pages/CalculatorPage'
+import FastCalendar2027Page from './pages/FastCalendar2027Page'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsConditionsPage from './pages/TermsConditionsPage'
 import ContactPage from './pages/ContactPage'
@@ -16,6 +17,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/autophagy-calculator" element={<CalculatorPage />} />
+        <Route path="/fast-days-2027" element={<FastCalendar2027Page />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-and-conditions" element={<TermsConditionsPage />} />
         <Route path="/contact" element={<ContactPage />} />

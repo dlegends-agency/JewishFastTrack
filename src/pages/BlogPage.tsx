@@ -58,6 +58,8 @@ export default function BlogPage() {
             ))}
           </div>
           <p className="blog-back">
+            <Link to="/fast-days-2027">2027 Jewish Fast Days Calendar</Link>
+            {' · '}
             <Link to="/autophagy-calculator">Try the Fast &amp; Autophagy Calculator</Link>
             {' · '}
             <Link to="/">Back to home</Link>

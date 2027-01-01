@@ -104,6 +104,10 @@ export default function BlogPostPage() {
           </div>
 
           <p className="blog-back">
+            <Link to="/fast-days-2027">2027 Fast Calendar</Link>
+            {' · '}
+            <Link to="/autophagy-calculator">Autophagy Calculator</Link>
+            {' · '}
             <Link to="/blog">Back to blog</Link>
             {' · '}
             <Link to="/">Home</Link>

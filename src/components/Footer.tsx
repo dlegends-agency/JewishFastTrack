@@ -10,6 +10,7 @@ const footerLinks = {
   ],
   explore: [
     { label: 'Autophagy Calculator', to: '/autophagy-calculator' },
+    { label: '2027 Fast Calendar', to: '/fast-days-2027' },
     { label: 'Why Us', href: '/#why-us' },
     { label: 'FAQ', href: '/#faq' },
     { label: 'Testimonials', href: '/#testimonials' },

@@ -244,6 +244,10 @@ export default function DayTimeline() {
             <Link to="/autophagy-calculator" style={{ textDecoration: 'underline' }}>
               Estimate your personal fast &amp; autophagy window
             </Link>
+            {' · '}
+            <Link to="/fast-days-2027" style={{ textDecoration: 'underline' }}>
+              See 2027 Jewish fast dates
+            </Link>
           </p>
         </ScrollReveal>
       </div>

@@ -424,6 +424,9 @@ export default function CalculatorPage() {
               </p>
               <StoreBadges />
               <div className="calc-cta-links">
+                <Link to="/fast-days-2027" className="calc-text-link">
+                  View: 2027 Jewish Fast Days Calendar
+                </Link>
                 <Link to="/blog/yom-kippur-autophagy" className="calc-text-link">
                   Read: Yom Kippur &amp; Autophagy Guide
                 </Link>

@@ -9,6 +9,7 @@ export function getRoutes(): string[] {
   return [
     '/',
     '/autophagy-calculator',
+    '/fast-days-2027',
     '/blog',
     ...blogPosts.map((post) => `/blog/${post.slug}`),
     '/contact',

@@ -256,6 +256,63 @@ export function calculatorSchema(
   )
 }
 
+export function fastCalendar2027Schema(
+  events: {
+    name: string
+    hebrewDate: string
+    startDateIso: string
+    endDateIso: string
+    summary: string
+  }[],
+  calendarFaqs: { q: string; a: string }[],
+): JsonLd {
+  const url = absoluteUrl('/fast-days-2027')
+  return wrap(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      name: pageMeta.fastDays2027.title,
+      description: pageMeta.fastDays2027.description,
+      url,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#fasts`,
+      name: '2027 Jewish Fast Days Calendar (5787–5788)',
+      itemListElement: events.map((ev, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Event',
+          name: `${ev.name} (${ev.hebrewDate})`,
+          startDate: ev.startDateIso,
+          endDate: ev.endDateIso,
+          description: ev.summary,
+          eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: calendarFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: '2027 Fast Calendar', path: '/fast-days-2027' },
+    ]),
+  )
+}
+
 export function webPageSchema(opts: {
   path: string
   name: string

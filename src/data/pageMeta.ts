@@ -25,6 +25,12 @@ export const pageMeta = {
       'See when fat burning and autophagy may begin on Yom Kippur, Tisha B’Av, or dawn-to-nightfall Jewish fasts—free, no signup required.',
     path: '/autophagy-calculator',
   },
+  fastDays2027: {
+    title: '2027 Jewish Fast Days Calendar | Jewish FastTrack',
+    description:
+      'All 2027 Jewish fast dates (Ta’anit Esther, 17 Tammuz, Tisha B’Av, Tzom Gedaliah, Yom Kippur), why Asara B’Tevet skips 2027, and autophagy windows.',
+    path: '/fast-days-2027',
+  },
   blog: {
     title: 'Jewish Fasting & Autophagy Blog | Jewish FastTrack',
     description:
