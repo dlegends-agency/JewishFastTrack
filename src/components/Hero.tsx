@@ -49,7 +49,7 @@ export default function Hero() {
 
       <div className="hero-phones-clip">
         <img
-          src="/images/jewish-hero-phones.png"
+          src="/images/jewish-hero-phones.webp"
           alt="Jewish FastTrack app screens showing home, autophagy calculator, and Torah guidance"
           className="hero-phones-image"
         />

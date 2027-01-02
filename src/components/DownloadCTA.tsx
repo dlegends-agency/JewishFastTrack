@@ -21,7 +21,7 @@ export default function DownloadCTA() {
 
         <ScrollReveal className="download-cta-phones" delay={150}>
           <img
-            src="/images/jewish-download-devices.png"
+            src="/images/jewish-download-devices.webp"
             alt="Jewish FastTrack on phone and tablet"
             className="download-devices-image"
           />

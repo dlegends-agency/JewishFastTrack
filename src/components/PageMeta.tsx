@@ -88,7 +88,7 @@ export default function PageMeta({
       robots,
       ogType,
       ogImage,
-      ...(isDefaultImage ? { ogImageWidth: '1024', ogImageHeight: '826' } : {}),
+      ...(isDefaultImage ? { ogImageWidth: '1200', ogImageHeight: '630' } : {}),
       jsonLd: Array.isArray(parsed) ? parsed : [parsed],
     }
   }
@@ -106,8 +106,8 @@ export default function PageMeta({
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:image', ogImage)
     if (isDefaultImage) {
-      upsertMeta('property', 'og:image:width', '1024')
-      upsertMeta('property', 'og:image:height', '826')
+      upsertMeta('property', 'og:image:width', '1200')
+      upsertMeta('property', 'og:image:height', '630')
     } else {
       removeMeta('property', 'og:image:width')
       removeMeta('property', 'og:image:height')

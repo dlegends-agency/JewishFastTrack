@@ -40,7 +40,7 @@ export default function BlogPage() {
                 <div className="blog-card-image-wrap">
                   <img
                     src={post.image}
-                    alt={`${post.title} — Jewish FastTrack`}
+                    alt={post.imageAlt}
                     className="blog-card-image"
                     loading="lazy"
                   />

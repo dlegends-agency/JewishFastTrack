@@ -155,10 +155,12 @@ export function blogPostSchema(post: {
   excerpt: string
   date: string
   dateIso: string
+  updatedIso?: string
   image: string
+  faqs?: { q: string; a: string }[]
 }): JsonLd {
   const url = absoluteUrl(`/blog/${post.slug}`)
-  return wrap(
+  const graph: JsonLd[] = [
     {
       '@type': 'BlogPosting',
       '@id': `${url}#article`,
@@ -169,7 +171,7 @@ export function blogPostSchema(post: {
         url: absoluteUrl(post.image),
       },
       datePublished: post.dateIso,
-      dateModified: post.dateIso,
+      dateModified: post.updatedIso ?? post.dateIso,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': url,
@@ -192,7 +194,24 @@ export function blogPostSchema(post: {
       { name: 'Blog', path: '/blog' },
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
-  )
+  ]
+
+  if (post.faqs && post.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: post.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    })
+  }
+
+  return wrap(...graph)
 }
 
 export function contactSchema(): JsonLd {
