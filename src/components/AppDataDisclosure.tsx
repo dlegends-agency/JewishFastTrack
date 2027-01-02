@@ -104,7 +104,7 @@ export default function AppDataDisclosure() {
             </p>
             <p>
               For any other privacy question or request, email{' '}
-              <a href="mailto:support@jewishfasttrack.com">support@jewishfasttrack.com</a>.
+              <a href="mailto:team@digitallegendsagency.com">team@digitallegendsagency.com</a>.
             </p>
     </>
   )

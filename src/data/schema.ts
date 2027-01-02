@@ -51,11 +51,12 @@ function softwareAppSchema(): JsonLd {
     operatingSystem: 'iOS, Android',
     url: SITE_URL,
     image: `${SITE_URL}/logo.png`,
-    description: pageMeta.home.description,
+    description: `${pageMeta.home.description} Free to download with optional in-app subscription.`,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
+      description: 'Free to download with optional in-app subscription for expanded tools.',
     },
     downloadUrl: [PLAY_STORE_URL, APP_STORE_URL],
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -154,10 +155,12 @@ export function blogPostSchema(post: {
   excerpt: string
   date: string
   dateIso: string
+  updatedIso?: string
   image: string
+  faqs?: { q: string; a: string }[]
 }): JsonLd {
   const url = absoluteUrl(`/blog/${post.slug}`)
-  return wrap(
+  const graph: JsonLd[] = [
     {
       '@type': 'BlogPosting',
       '@id': `${url}#article`,
@@ -168,7 +171,7 @@ export function blogPostSchema(post: {
         url: absoluteUrl(post.image),
       },
       datePublished: post.dateIso,
-      dateModified: post.dateIso,
+      dateModified: post.updatedIso ?? post.dateIso,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': url,
@@ -191,7 +194,24 @@ export function blogPostSchema(post: {
       { name: 'Blog', path: '/blog' },
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
-  )
+  ]
+
+  if (post.faqs && post.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: post.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    })
+  }
+
+  return wrap(...graph)
 }
 
 export function contactSchema(): JsonLd {
@@ -210,6 +230,104 @@ export function contactSchema(): JsonLd {
     breadcrumb([
       { name: 'Home', path: '/' },
       { name: 'Contact', path: '/contact' },
+    ]),
+  )
+}
+
+export function calculatorSchema(
+  calcFaqs: { q: string; a: string }[],
+): JsonLd {
+  const url = absoluteUrl('/autophagy-calculator')
+  return wrap(
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: 'Jewish Fast & Autophagy Calculator',
+      url,
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      description: pageMeta.calculator.description,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: calcFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: 'Autophagy Calculator', path: '/autophagy-calculator' },
+    ]),
+  )
+}
+
+export function fastCalendar2027Schema(
+  events: {
+    name: string
+    hebrewDate: string
+    startDateIso: string
+    endDateIso: string
+    summary: string
+  }[],
+  calendarFaqs: { q: string; a: string }[],
+): JsonLd {
+  const url = absoluteUrl('/fast-days-2027')
+  return wrap(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      name: pageMeta.fastDays2027.title,
+      description: pageMeta.fastDays2027.description,
+      url,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#fasts`,
+      name: '2027 Jewish Fast Days Calendar (5787–5788)',
+      itemListElement: events.map((ev, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Event',
+          name: `${ev.name} (${ev.hebrewDate})`,
+          startDate: ev.startDateIso,
+          endDate: ev.endDateIso,
+          description: ev.summary,
+          eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: calendarFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+    breadcrumb([
+      { name: 'Home', path: '/' },
+      { name: '2027 Fast Calendar', path: '/fast-days-2027' },
     ]),
   )
 }

@@ -1,0 +1,31 @@
+# Jewish FastTrack
+
+> Jewish fasting tracker with autophagy insight — faith first, science clear.
+
+Jewish FastTrack (listed on app stores as **Jewish Fasting Tracker**) is a mobile fasting companion for iOS and Android built by Digital Legends. It pairs location-aware Jewish fast-day timing (major 25-hour fasts and minor dawn-to-nightfall fasts) with an educational metabolic and autophagy timeline personalized to a user's profile.
+
+## Key Facts
+- Website: https://jewishfast.com
+- iOS App Store: https://apps.apple.com/app/jewish-fasting-tracker/id6757437532
+- Android Google Play: https://play.google.com/store/apps/details?id=com.digitallegends.jewishautophagy
+- Pricing: Free to download with optional in-app subscription for extended logs, history, and reminders
+- Contact: team@digitallegendsagency.com
+
+## Core Features
+- **Jewish Fast Calendar & Countdowns**: Yom Kippur (25h), Tisha B'Av (25h), Tzom Gedaliah, Asara B'Tevet, Ta'anit Esther, and 17 Tammuz, with location-based start (sunset or dawn) and nightfall break-fast alerts.
+- **Autophagy & Metabolic Timeline**: Educational estimates of glucose/glycogen use (0-12h), fat burning (12-16h), and autophagy windows (16-18h+) based on age, weight, height, gender, activity level, and fasting experience.
+- **AI Fasting Insights**: Powered by Google Gemini 2.5 Flash for fasting tips and schedule context.
+- **Observance Companion**: Teshuvah reflection journal, study notes, tzedakah log, hydration guidance, and optional device calendar sync.
+
+## Disclaimers
+- **Not medical advice**: Autophagy timelines and metabolic estimates are educational only, not diagnosis, treatment, or medical advice. Users with medical conditions, pregnancy, nursing, or medication should consult a clinician before fasting.
+- **Not halachic authority**: Jewish FastTrack is a convenience companion and does not issue religious rulings. Follow your local rabbi or community timetable whenever local guidance differs.
+
+## Key Pages
+- [Home](https://jewishfast.com/): Overview of Jewish fasting tracking, autophagy timeline, FAQ, and mobile app download links.
+- [Free Jewish Fast & Autophagy Calculator](https://jewishfast.com/autophagy-calculator): Interactive browser tool to estimate fast duration and metabolic/autophagy phases by fast day and profile.
+- [2027 Jewish Fast Days Calendar](https://jewishfast.com/fast-days-2027): All 2027 fast dates (5787–5788), 25-hour vs. dawn-to-nightfall schedules, why Asara B'Tevet skips 2027, and metabolic/autophagy notes.
+- [Blog](https://jewishfast.com/blog): Guides on Yom Kippur autophagy, minor fasts, traveling on fast days, and dawn-fast preparation.
+- [Contact](https://jewishfast.com/contact): Support email and contact form.
+- [Privacy Policy](https://jewishfast.com/privacy-policy): Full data and third-party service disclosures.
+- [Terms & Conditions](https://jewishfast.com/terms-and-conditions): Terms of service and medical/halachic disclaimers.

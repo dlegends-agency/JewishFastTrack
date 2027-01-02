@@ -1,6 +1,20 @@
-import { useEffect } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { absoluteUrl } from '../data/pageMeta'
 import { DEFAULT_OG_IMAGE, SITE_NAME } from '../data/site'
+
+export type CollectedHead = {
+  title: string
+  description: string
+  canonical: string
+  robots: string
+  ogType: string
+  ogImage: string
+  ogImageWidth?: string
+  ogImageHeight?: string
+  jsonLd: Record<string, unknown>[]
+}
+
+export const HeadCollectorContext = createContext<{ current: CollectedHead | null } | null>(null)
 
 type PageMetaProps = {
   title: string
@@ -26,6 +40,10 @@ function upsertMeta(
   return el
 }
 
+function removeMeta(attr: 'name' | 'property', key: string) {
+  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove()
+}
+
 function upsertLink(rel: string, href: string): HTMLLinkElement {
   let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`)
   if (!el) {
@@ -47,29 +65,53 @@ export default function PageMeta({
   noindex = false,
   jsonLd,
 }: PageMetaProps) {
+  const headCollector = useContext(HeadCollectorContext)
+  const canonical = absoluteUrl(path)
+  const ogImage = image
+    ? image.startsWith('http')
+      ? image
+      : absoluteUrl(image)
+    : DEFAULT_OG_IMAGE
+  const isDefaultImage = ogImage === DEFAULT_OG_IMAGE
+  const ogType = path.startsWith('/blog/') ? 'article' : 'website'
+  const robots = noindex ? 'noindex, nofollow' : 'index, follow'
   const jsonLdKey = jsonLd ? JSON.stringify(jsonLd) : ''
+
+  if (headCollector) {
+    const parsed = jsonLdKey
+      ? (JSON.parse(jsonLdKey) as Record<string, unknown> | Record<string, unknown>[])
+      : []
+    headCollector.current = {
+      title,
+      description,
+      canonical,
+      robots,
+      ogType,
+      ogImage,
+      ...(isDefaultImage ? { ogImageWidth: '1200', ogImageHeight: '630' } : {}),
+      jsonLd: Array.isArray(parsed) ? parsed : [parsed],
+    }
+  }
 
   useEffect(() => {
     document.title = title
 
-    const canonical = absoluteUrl(path)
-    const ogImage = image
-      ? image.startsWith('http')
-        ? image
-        : absoluteUrl(image)
-      : DEFAULT_OG_IMAGE
-
     upsertMeta('name', 'description', description)
-    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
+    upsertMeta('name', 'robots', robots)
 
-    upsertMeta('property', 'og:type', path.startsWith('/blog/') ? 'article' : 'website')
+    upsertMeta('property', 'og:type', ogType)
     upsertMeta('property', 'og:site_name', SITE_NAME)
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:image', ogImage)
-    upsertMeta('property', 'og:image:width', '1200')
-    upsertMeta('property', 'og:image:height', '630')
+    if (isDefaultImage) {
+      upsertMeta('property', 'og:image:width', '1200')
+      upsertMeta('property', 'og:image:height', '630')
+    } else {
+      removeMeta('property', 'og:image:width')
+      removeMeta('property', 'og:image:height')
+    }
     upsertMeta('property', 'og:locale', 'en_US')
 
     upsertMeta('name', 'twitter:card', 'summary_large_image')
@@ -98,7 +140,7 @@ export default function PageMeta({
     return () => {
       document.head.querySelectorAll(`script[${JSON_LD_ATTR}]`).forEach((node) => node.remove())
     }
-  }, [title, description, path, image, noindex, jsonLdKey])
+  }, [title, description, canonical, robots, ogType, ogImage, isDefaultImage, jsonLdKey])
 
   return null
 }

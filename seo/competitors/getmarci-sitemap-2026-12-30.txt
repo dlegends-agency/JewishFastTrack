@@ -1,0 +1,7 @@
+# Snapshot 2026-12-30: 6 URLs
+https://getmarci.ai/vision/
+https://getmarci.ai/privacy
+https://getmarci.ai/terms
+https://getmarci.ai/support
+https://getmarci.ai/delete-account
+https://getmarci.ai/connectors
